@@ -1,0 +1,157 @@
+import type { ScamPattern } from "./types";
+
+type Row = [name: string, category: string, description: string, signs: string[], tips: string[]];
+
+const ROWS: Row[] = [
+  [
+    "Undian Pelanggan Setia",
+    "Hadiah Palsu",
+    "Pesan mengabarkan kamu menang undian dari toko atau operator, lalu meminta biaya pencairan.",
+    ["Kamu tidak pernah ikut undian itu", "Diminta bayar pajak atau biaya admin dulu", "Dikirim dari nomor pribadi"],
+    ["Abaikan dan jangan balas", "Cek pengumuman pemenang di situs resmi", "Jangan kirim biaya apa pun"],
+  ],
+  [
+    "Giveaway Akun Tiruan",
+    "Hadiah Palsu",
+    "Akun media sosial meniru merek terkenal dan mengumumkan kamu sebagai pemenang giveaway.",
+    ["Nama akun mirip tapi ada huruf tambahan", "Pengikut sedikit dan akun baru dibuat", "Diminta mengisi data di tautan luar"],
+    ["Periksa tanda akun resmi", "Jangan isi data pribadi di tautan kiriman", "Laporkan akun tiruan ke platform"],
+  ],
+  [
+    "Kerja Paruh Waktu Like dan Subscribe",
+    "Lowongan Kerja Palsu",
+    "Tawaran kerja mudah dengan komisi harian, lalu diminta deposit untuk membuka tugas berikutnya.",
+    ["Gaji besar untuk tugas sangat ringan", "Komisi kecil dibayar dulu supaya percaya", "Diminta top up untuk tugas lanjutan"],
+    ["Pekerjaan resmi tidak meminta deposit", "Cari nama perusahaan di sumber resmi", "Berhenti saat diminta setor uang"],
+  ],
+  [
+    "Panggilan Wawancara Berbayar",
+    "Lowongan Kerja Palsu",
+    "Undangan wawancara mengatasnamakan perusahaan besar, tetapi meminta biaya tiket atau pelatihan.",
+    ["Email dari alamat gratisan", "Diminta transfer untuk tiket atau seragam", "Tidak pernah melamar di sana"],
+    ["Hubungi perusahaan lewat kontak resmi", "Jangan bayar biaya rekrutmen", "Periksa lowongan di situs karier resmi"],
+  ],
+  [
+    "Titip Dana Untung Harian",
+    "Investasi Mencurigakan",
+    "Ajakan menitipkan dana dengan janji keuntungan tetap setiap hari tanpa risiko.",
+    ["Janji untung pasti", "Diminta segera setor sebelum kuota habis", "Tidak jelas usahanya apa"],
+    ["Periksa izin penyelenggara di otoritas resmi", "Ingat: untung tinggi berarti risiko tinggi", "Jangan tergiur testimoni di grup"],
+  ],
+  [
+    "Robot Trading Ajaib",
+    "Investasi Mencurigakan",
+    "Aplikasi atau grup menawarkan robot yang katanya selalu menghasilkan profit.",
+    ["Tampilan saldo naik terus", "Sulit menarik dana", "Bonus besar jika mengajak teman"],
+    ["Coba cari keluhan pengguna lain", "Jangan tambah dana agar bisa tarik saldo", "Gunakan platform berizin"],
+  ],
+  [
+    "Pembeli Minta Klik Tautan Pembayaran",
+    "Marketplace",
+    "Orang yang mengaku pembeli mengirim tautan agar penjual “menerima dana”, padahal halaman itu meminta data kartu.",
+    ["Pembeli tidak menawar sama sekali", "Tautan di luar aplikasi marketplace", "Halaman meminta nomor kartu dan OTP"],
+    ["Transaksi hanya di dalam aplikasi resmi", "Penjual tidak perlu memasukkan data kartu", "Tolak pindah ke chat pribadi"],
+  ],
+  [
+    "Penjual Minta Transfer di Luar Aplikasi",
+    "Marketplace",
+    "Penjual menawarkan harga lebih murah jika pembayaran dilakukan langsung ke rekening pribadi.",
+    ["Harga jauh di bawah pasaran", "Menolak pakai rekening bersama", "Mendesak segera bayar"],
+    ["Bayar lewat sistem marketplace", "Baca ulasan toko", "Batalkan bila diarahkan ke luar aplikasi"],
+  ],
+  [
+    "Halaman Login Tiruan",
+    "Phishing",
+    "Tautan membawa ke halaman yang mirip situs bank atau media sosial untuk mencuri kata sandi.",
+    ["Alamat situs sedikit berbeda dari aslinya", "Ada salah ketik dan tampilan janggal", "Diminta login ulang tanpa alasan jelas"],
+    ["Ketik alamat situs sendiri", "Aktifkan verifikasi dua langkah", "Ganti kata sandi jika terlanjur mengisi"],
+  ],
+  [
+    "Email Tagihan Palsu",
+    "Phishing",
+    "Email berisi tagihan atau struk pembelian yang tidak pernah kamu lakukan, dengan tombol “batalkan”.",
+    ["Pengirim memakai alamat aneh", "Lampiran atau tombol yang mendesak diklik", "Sapaan umum tanpa namamu"],
+    ["Cek riwayat transaksi di aplikasi resmi", "Jangan buka lampiran", "Tandai sebagai spam"],
+  ],
+  [
+    "Paket Tertahan Bea",
+    "Kurir Paket Palsu",
+    "Pesan menyebut paket tertahan dan harus membayar biaya kecil lewat tautan.",
+    ["Kamu tidak sedang menunggu paket", "Nomor resi tidak bisa dilacak", "Tautan pembayaran tidak resmi"],
+    ["Lacak resi di situs kurir resmi", "Jangan bayar lewat tautan pesan", "Tanyakan ke penjual tempat kamu belanja"],
+  ],
+  [
+    "Foto Paket Berupa File",
+    "Kurir Paket Palsu",
+    "Seseorang mengaku kurir dan mengirim “foto paket” yang ternyata file aplikasi.",
+    ["File berakhiran .apk, bukan gambar", "Kurir memaksa membuka file", "Nomor tidak dikenal"],
+    ["Jangan buka file itu", "Minta kurir menelepon lewat aplikasi resmi", "Hapus pesan dan blokir nomor"],
+  ],
+  [
+    "CS Bank Lewat Media Sosial",
+    "Customer Service Palsu",
+    "Akun yang mengaku layanan pelanggan membalas keluhanmu dan meminta data kartu.",
+    ["Akun tanpa tanda resmi", "Mengarahkan ke chat pribadi", "Meminta nomor kartu, PIN, atau OTP"],
+    ["Hubungi nomor di belakang kartu", "Jangan tulis data rahasia di chat", "Laporkan akun tersebut"],
+  ],
+  [
+    "Perubahan Tarif Transfer",
+    "Customer Service Palsu",
+    "Pesan mengabarkan tarif transfer naik dan meminta mengisi formulir agar tidak terkena biaya.",
+    ["Ancaman biaya besar per bulan", "Formulir meminta data login", "Batas waktu sangat singkat"],
+    ["Cek pengumuman di aplikasi bank", "Abaikan formulir dari chat", "Datangi kantor cabang bila ragu"],
+  ],
+  [
+    "Salah Kirim Kode",
+    "Permintaan OTP",
+    "Orang tak dikenal bilang salah mengirim kode ke nomormu dan memintamu meneruskannya.",
+    ["Kode datang tanpa kamu minta", "Pengirim memelas atau mendesak", "Mengaku teman lama"],
+    ["Jangan teruskan kode apa pun", "Kode itu untuk masuk ke akunmu", "Aktifkan PIN tambahan di aplikasi chat"],
+  ],
+  [
+    "Verifikasi Akun Dompet Digital",
+    "Permintaan OTP",
+    "Penelepon mengaku petugas dan meminta OTP untuk “memverifikasi” atau “menaikkan limit” akun.",
+    ["Menelepon dari nomor biasa", "Menyebut sebagian data agar meyakinkan", "Meminta kode saat itu juga"],
+    ["Tutup telepon", "Petugas resmi tidak meminta OTP", "Hubungi layanan resmi dari aplikasi"],
+  ],
+  [
+    "Undangan Pernikahan Digital",
+    "Undangan APK",
+    "Pesan berisi “undangan pernikahan” berupa file yang harus dipasang.",
+    ["File berakhiran .apk", "Pengirim tidak menyebut nama pengantin", "Diminta memberi izin membaca SMS"],
+    ["Undangan asli berupa gambar atau tautan biasa", "Jangan pasang file kiriman chat", "Matikan izin pasang dari sumber tak dikenal"],
+  ],
+  [
+    "Surat Tilang Elektronik",
+    "Undangan APK",
+    "Pesan mengaku dari petugas dan melampirkan file “surat tilang” yang ternyata aplikasi.",
+    ["Dikirim lewat chat pribadi", "Lampiran bukan dokumen biasa", "Mendesak segera membuka"],
+    ["Cek informasi di kanal resmi", "Jangan buka lampiran", "Hapus file bila terlanjur terunduh"],
+  ],
+  [
+    "Galang Dana Bencana Tiruan",
+    "Donasi Palsu",
+    "Ajakan berdonasi memakai foto bencana, dengan rekening atas nama pribadi.",
+    ["Rekening perorangan", "Tidak ada laporan penyaluran", "Cerita dibuat sangat mengharukan"],
+    ["Donasi lewat lembaga yang jelas", "Cek akun resmi lembaga", "Jangan terburu-buru karena iba"],
+  ],
+  [
+    "Teman Minta Bantuan Mendadak",
+    "Donasi Palsu",
+    "Akun teman yang diambil alih meminta pinjaman atau bantuan biaya darurat.",
+    ["Gaya bahasa berbeda dari biasanya", "Menolak ditelepon", "Rekening atas nama orang lain"],
+    ["Telepon temanmu langsung", "Tanyakan hal yang hanya kalian tahu", "Kabari teman lain bila akunnya diambil alih"],
+  ],
+];
+
+export const SEED_PATTERNS: ScamPattern[] = ROWS.map(
+  ([name, category, description, signs, tips], index) => ({
+    id: `p-${String(index + 1).padStart(2, "0")}`,
+    name,
+    category,
+    description,
+    signs,
+    tips,
+  }),
+);
