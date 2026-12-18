@@ -10,33 +10,131 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as MasukRouteImport } from './routes/masuk'
+import { Route as AuthenticatedCekPesanRouteImport } from './routes/_authenticated/cek-pesan'
+import { Route as AuthenticatedDasborRouteImport } from './routes/_authenticated/dasbor'
+import { Route as AuthenticatedKelolaLaporanRouteImport } from './routes/_authenticated/kelola-laporan'
+import { Route as AuthenticatedLaporRouteImport } from './routes/_authenticated/lapor'
+import { Route as AuthenticatedModusRouteImport } from './routes/_authenticated/modus'
+import { Route as AuthenticatedPenggunaRouteImport } from './routes/_authenticated/pengguna'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MasukRoute = MasukRouteImport.update({
+  id: '/masuk',
+  path: '/masuk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCekPesanRoute = AuthenticatedCekPesanRouteImport.update({
+  id: '/cek-pesan',
+  path: '/cek-pesan',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedDasborRoute = AuthenticatedDasborRouteImport.update({
+  id: '/dasbor',
+  path: '/dasbor',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedKelolaLaporanRoute =
+  AuthenticatedKelolaLaporanRouteImport.update({
+    id: '/kelola-laporan',
+    path: '/kelola-laporan',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedLaporRoute = AuthenticatedLaporRouteImport.update({
+  id: '/lapor',
+  path: '/lapor',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedModusRoute = AuthenticatedModusRouteImport.update({
+  id: '/modus',
+  path: '/modus',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedPenggunaRoute = AuthenticatedPenggunaRouteImport.update({
+  id: '/pengguna',
+  path: '/pengguna',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/masuk': typeof MasukRoute
+  '/cek-pesan': typeof AuthenticatedCekPesanRoute
+  '/dasbor': typeof AuthenticatedDasborRoute
+  '/kelola-laporan': typeof AuthenticatedKelolaLaporanRoute
+  '/lapor': typeof AuthenticatedLaporRoute
+  '/modus': typeof AuthenticatedModusRoute
+  '/pengguna': typeof AuthenticatedPenggunaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/masuk': typeof MasukRoute
+  '/cek-pesan': typeof AuthenticatedCekPesanRoute
+  '/dasbor': typeof AuthenticatedDasborRoute
+  '/kelola-laporan': typeof AuthenticatedKelolaLaporanRoute
+  '/lapor': typeof AuthenticatedLaporRoute
+  '/modus': typeof AuthenticatedModusRoute
+  '/pengguna': typeof AuthenticatedPenggunaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/masuk': typeof MasukRoute
+  '/_authenticated/cek-pesan': typeof AuthenticatedCekPesanRoute
+  '/_authenticated/dasbor': typeof AuthenticatedDasborRoute
+  '/_authenticated/kelola-laporan': typeof AuthenticatedKelolaLaporanRoute
+  '/_authenticated/lapor': typeof AuthenticatedLaporRoute
+  '/_authenticated/modus': typeof AuthenticatedModusRoute
+  '/_authenticated/pengguna': typeof AuthenticatedPenggunaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/masuk'
+    | '/cek-pesan'
+    | '/dasbor'
+    | '/kelola-laporan'
+    | '/lapor'
+    | '/modus'
+    | '/pengguna'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/masuk'
+    | '/cek-pesan'
+    | '/dasbor'
+    | '/kelola-laporan'
+    | '/lapor'
+    | '/modus'
+    | '/pengguna'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/masuk'
+    | '/_authenticated/cek-pesan'
+    | '/_authenticated/dasbor'
+    | '/_authenticated/kelola-laporan'
+    | '/_authenticated/lapor'
+    | '/_authenticated/modus'
+    | '/_authenticated/pengguna'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  MasukRoute: typeof MasukRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +146,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/masuk': {
+      id: '/masuk'
+      path: '/masuk'
+      fullPath: '/masuk'
+      preLoaderRoute: typeof MasukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/cek-pesan': {
+      id: '/_authenticated/cek-pesan'
+      path: '/cek-pesan'
+      fullPath: '/cek-pesan'
+      preLoaderRoute: typeof AuthenticatedCekPesanRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dasbor': {
+      id: '/_authenticated/dasbor'
+      path: '/dasbor'
+      fullPath: '/dasbor'
+      preLoaderRoute: typeof AuthenticatedDasborRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/kelola-laporan': {
+      id: '/_authenticated/kelola-laporan'
+      path: '/kelola-laporan'
+      fullPath: '/kelola-laporan'
+      preLoaderRoute: typeof AuthenticatedKelolaLaporanRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/lapor': {
+      id: '/_authenticated/lapor'
+      path: '/lapor'
+      fullPath: '/lapor'
+      preLoaderRoute: typeof AuthenticatedLaporRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/modus': {
+      id: '/_authenticated/modus'
+      path: '/modus'
+      fullPath: '/modus'
+      preLoaderRoute: typeof AuthenticatedModusRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/pengguna': {
+      id: '/_authenticated/pengguna'
+      path: '/pengguna'
+      fullPath: '/pengguna'
+      preLoaderRoute: typeof AuthenticatedPenggunaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedCekPesanRoute: typeof AuthenticatedCekPesanRoute
+  AuthenticatedDasborRoute: typeof AuthenticatedDasborRoute
+  AuthenticatedKelolaLaporanRoute: typeof AuthenticatedKelolaLaporanRoute
+  AuthenticatedLaporRoute: typeof AuthenticatedLaporRoute
+  AuthenticatedModusRoute: typeof AuthenticatedModusRoute
+  AuthenticatedPenggunaRoute: typeof AuthenticatedPenggunaRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedCekPesanRoute: AuthenticatedCekPesanRoute,
+  AuthenticatedDasborRoute: AuthenticatedDasborRoute,
+  AuthenticatedKelolaLaporanRoute: AuthenticatedKelolaLaporanRoute,
+  AuthenticatedLaporRoute: AuthenticatedLaporRoute,
+  AuthenticatedModusRoute: AuthenticatedModusRoute,
+  AuthenticatedPenggunaRoute: AuthenticatedPenggunaRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  MasukRoute: MasukRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

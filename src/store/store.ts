@@ -332,3 +332,9 @@ export function deleteQuestion(id: string) {
     quiz: current.quiz.filter((question) => question.id !== id),
   }));
 }
+
+/** Non-hook read of the signed-in user, for effects and event handlers. */
+export function getCurrentUser(): User | null {
+  const app = getSnapshot();
+  return app.users.find((user) => user.id === app.sessionUserId) ?? null;
+}
